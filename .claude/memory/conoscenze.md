@@ -15,6 +15,10 @@ Fatti stabili e verificati. Ogni voce indica quando è stata verificata.
   agli host consentiti nelle impostazioni di rete dell'ambiente.
 - **Accesso GitHub** (verificato 2026-11-15): limitato al repository `abdi311/Ecl-receptionist-`.
 - **Strumenti presenti:** Node.js 22, Claude Code CLI, Chromium + Playwright.
+- **Ambienti Cloud personali** (verificato 2026-11-24): "Codifica chiavi (manuali)" (siti manuali
+  OBDSTAR, Autel, Xhorse) e "ThinkDiag diagnosi" (accesso a `thinkcar.com` e `www.thinkcar.com`).
+  Un ambiente Cloud non può controllare dispositivi locali (tablet, telefono): per quello serve un PC
+  dell'utente con l'app desktop di Claude (Remote Control) e il tablet collegato via USB/ADB.
 
 ## Il repository
 
