@@ -2,6 +2,12 @@
 
 Più recenti in cima. Modello in `.claude/memory/README.md`.
 
+### 2026-11-29 – Servizi da proporre alle officine
+- **Decisione:** diagnosi avanzata, programmazione con aumento di potenza, riparazione FRM, batterie 12 V
+  al litio (Porsche/Audi/Mercedes), diagnosi e revisione cambi automatici, chiavi. Codifiche online J2534
+  escluse finché l'interfaccia non è operativa. Elenco in `.claude/skills/pipeline/ECL.md`.
+- **Stato:** attiva.
+
 ### 2026-11-28 – Dati dei contatti fuori da Git
 - **Decisione:** la cartella `closer/` (pipeline, contatti, bozze) è in `.gitignore`.
 - **Motivo:** la regola di `CLAUDE.md` vieta di salvare email e telefoni nel repository.

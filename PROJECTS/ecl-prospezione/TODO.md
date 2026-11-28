@@ -1,8 +1,10 @@
 # ECL Prospezione officine – Da fare
 
 ## Da fare
-- [ ] L'utente conferma l'offerta ECL (diagnosi/elettronica, receptionist o entrambe), prezzi in CHF,
-      `plan_b`, `value_line` e un eventuale caso reale per `proof`; poi `deals.py init` (comando in `ECL.md`).
+- [ ] Collegare la casella email di ECL (oggi Claude vede solo la mail personale dell'utente).
+- [ ] Prezzi in CHF, `plan_b`, `value_line`, caso reale per `proof`; poi `deals.py init` (comando in `ECL.md`).
+- [ ] Verificare il nome delle batterie al litio ("0F") e come presentare l'aumento di potenza (collaudo).
+- [ ] Aggiungere le codifiche online J2534 quando l'interfaccia è operativa.
 - [ ] Decidere dove conservare `closer/` (contatti): solo sul computer dell'utente, Google Drive, o un
       repository privato separato. Oggi è escluso da Git e si perde con il container.
 - [ ] Decidere come leggere i siti delle officine: script sul computer dell'utente, Claude in Chrome,
@@ -14,4 +16,5 @@
 - (niente)
 
 ## Completato
+- [x] 2026-11-29 – Servizi ECL inseriti nel profilo.
 - [x] 2026-11-28 – Installate e configurate le 11 skill Closer; 112 test superati.

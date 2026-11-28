@@ -1,7 +1,7 @@
 # Profilo ECL per le skill Closer
 
 Configurazione delle 11 skill Closer per ECL. Vale per tutte le skill: ogni `SKILL.md` rimanda qui.
-Aggiornato: 2026-11-28.
+Aggiornato: 2026-11-29.
 
 ## Regola n. 1: nessun invio senza autorizzazione
 
@@ -29,19 +29,31 @@ officine indipendenti e di marca) nel **Canton Vallese (VS)** e nel **Canton Vau
 | Alto Vallese (Oberwallis) | tedesco (`de`) | Brig-Glis, Visp, Naters, Leuk, Zermatt |
 | Vaud | francese (`fr`) | Lausanne, Vevey, Montreux, Yverdon, Nyon, Morges, Aigle, Payerne |
 
-## Offerta (da confermare con l'utente)
+## Servizi ECL (confermati dall'utente il 2026-11-29)
 
-Lo script non inventa nulla: i campi `offer`, `price`, `plan_b`, `value_line`, `proof` vanno chiesti
-all'utente e devono essere veri. Due possibili linee, da confermare:
+Da proporre alle officine come collaborazione: l'officina tiene il cliente, ECL fa il lavoro specialistico.
 
-1. **Collaborazione diagnosi ed elettronica** (diagnosi avanzata, programmazione e codifica centraline,
-   ricerca guasti elettrici, calibrazione ADAS) per le officine che non lo fanno in casa.
-   Il segnale `no-diag` del prospector segnala i siti che non parlano di diagnosi/elettronica.
-2. **Receptionist multilingue / prenotazione online** (progetto `PROJECTS/ecl-receptionist/`).
-   Attenzione: è ancora un prototipo; non proporlo come prodotto pronto finché l'utente non lo decide.
-   Il segnale `no-booking` segnala i siti senza prenotazione online.
+1. **Diagnosi avanzata** su guasti che l'officina non riesce a trovare (elettrici ed elettronici).
+2. **Programmazione centraline con aumento di potenza.**
+3. **Riparazione moduli FRM** (BMW/Mini, modulo vano piedi).
+4. **Riparazione batterie 12 V al litio** (Porsche, Audi, Mercedes) bloccate in protezione o
+   scaricate a fondo. Il nome esatto con cui l'utente le chiama ("0F") è da verificare.
+5. **Diagnosi dei cambi automatici**, con revisione e riparazione se serve.
+6. **Chiavi di avviamento.**
 
-`proof` resta vuoto finché non c'è un caso reale e verificabile: il coach non inventa referenze.
+**Non proporre ancora:** codifiche online con interfaccia pass-through **J2534** (in arrivo, non ancora
+operativa). Da aggiungere quando l'utente dice che è pronta.
+
+**Attenzione:** l'aumento di potenza su un veicolo che circola su strada in Svizzera richiede in genere
+un collaudo e l'aggiornamento della licenza di circolazione presso l'ufficio della circolazione.
+Nei messaggi non presentarlo mai come legale senza queste condizioni. Come scriverlo va deciso con
+l'utente.
+
+Il receptionist multilingue (`PROJECTS/ecl-receptionist/`) è ancora un prototipo: non proporlo.
+
+Ancora da chiedere all'utente: prezzi in CHF, `plan_b`, `value_line` e un caso reale per `proof`
+(vuoto finché non c'è: il coach non inventa referenze). Il segnale `no-diag` del prospector segnala i
+siti che non parlano di diagnosi, elettronica, cambi o chiavi.
 
 ## Prima configurazione
 

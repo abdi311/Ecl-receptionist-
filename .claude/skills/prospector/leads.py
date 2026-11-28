@@ -70,7 +70,9 @@ NEEDS_BOOKING = re.compile(r"dent|chiro|spa|salon|yoga|gym|fitness|clinic|physio
 # ECL: a workshop whose site never mentions electronics / diagnostics work may need a partner for it.
 NEEDS_DIAG = re.compile(r"garage|carross|auto|werkstatt|officina|m[ée]cani|pneu|reifen", re.I)
 DIAG = re.compile(r"diagnos|calculateur|reprogramm|programmation|codage|[ée]lectronique|\becu\b|steuerger|codier"
-                  r"|fahrzeugelektronik|elettronic|centralin|adas|calibrage|kalibrier", re.I)
+                  r"|fahrzeugelektronik|elettronic|centralin|adas|calibrage|kalibrier"
+                  r"|bo[iî]te (de vitesses )?automatique|automatikgetriebe|getriebe|chiptuning|stage ?1"
+                  r"|cl[ée]s? (de voiture|auto)|schl[üu]ssel|batterie lithium|lithium", re.I)
 BLOCKED = re.compile(r"tunnel connection failed|agent proxy|proxy|403 forbidden|407", re.I)
 FOOTERS = {
     "en": "Not interested? Reply \"no thanks\" and I won't email again.",
