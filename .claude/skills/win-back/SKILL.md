@@ -12,6 +12,11 @@ argument-hint: "[list | draft <deal>]"
 
 # win-back
 
+> **ECL:** prima di usare questa skill leggi `${CLAUDE_SKILL_DIR}/../pipeline/ECL.md` (officine in Vallese e Vaud,
+> messaggi in francese o tedesco, regole svizzere). Claude non invia mai nulla: prepara solo bozze dopo il
+> "sì" dell'utente per quel messaggio, e l'utente preme Invia. Questa regola prevale su ogni passo qui sotto
+> che parla di invio tramite il connettore Gmail.
+
 "Not now" is not "no". The Win-Back skill remembers who said not now and comes back once, at the right
 time, with a reason to talk. It never chases anyone who said no.
 

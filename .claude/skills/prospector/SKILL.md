@@ -7,11 +7,18 @@ description: >-
   reason, puts the best on the board, and writes a short, specific, honest opening email for each
   one with the legal footer and an opt-out. Every email waits for your yes. Use when the user says
   "find me leads", "find customers", "prospect", "cold email", "cold outreach", "build a lead list",
-  "who should I reach out to", or "get me new clients".
+  "who should I reach out to", or "get me new clients". For ECL it targets car repair workshops in
+  the cantons of Valais and Vaud: also use when the user says "trova officine", "nuovi clienti",
+  "collaborazioni con garage", "prospezione officine", "garage in Vallese" or "garage nel Vaud".
 argument-hint: "[find <who> in <where> | draft <contact>]"
 ---
 
 # prospector
+
+> **ECL:** prima di usare questa skill leggi `${CLAUDE_SKILL_DIR}/../pipeline/ECL.md` (officine in Vallese e Vaud,
+> messaggi in francese o tedesco, regole svizzere). Claude non invia mai nulla: prepara solo bozze dopo il
+> "sì" dell'utente per quel messaggio, e l'utente preme Invia. Questa regola prevale su ogni passo qui sotto
+> che parla di invio tramite il connettore Gmail.
 
 The Prospector fills the top of the board. It finds businesses that need what the user sells,
 proves why from their own website, and writes the first email. It never sends anything itself.

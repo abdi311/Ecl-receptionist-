@@ -32,12 +32,17 @@ QUIET_DAYS = 30
 COOLDOWN = 90
 
 REASONS = [
-    ("timing", re.compile(r"timing|busy|season|later|next (year|quarter|month)|not (the )?right time|fall|spring|summer|winter", re.I)),
-    ("budget", re.compile(r"budget|price|expensive|afford|cost", re.I)),
-    ("competitor", re.compile(r"went with|another (agency|vendor|company)|someone else|competitor|in-house|nephew", re.I)),
-    ("undecided", re.compile(r"think|undecided|no decision|went quiet|ghost|no reply|stalled", re.I)),
+    ("timing", re.compile(r"timing|busy|season|later|next (year|quarter|month)|not (the )?right time|fall|spring|summer|winter"
+                          r"|tempo|periodo|stagione|pi\u00f9 tardi|autunno|primavera|estate|inverno|occupat", re.I)),
+    ("budget", re.compile(r"budget|price|expensive|afford|cost|prezzo|caro|costo|prix|cher|preis|teuer", re.I)),
+    ("competitor", re.compile(r"went with|another (agency|vendor|company)|someone else|competitor|in-house|nephew"
+                              r"|altro fornitore|concorrent|un altro|gi\u00e0 un partner|interno", re.I)),
+    ("undecided", re.compile(r"think|undecided|no decision|went quiet|ghost|no reply|stalled"
+                             r"|ci pensa|indecis|nessuna decisione|sparit|nessuna risposta", re.I)),
 ]
-NEVER = re.compile(r"unsubscribe|said no|not interested|do not contact|remove", re.I)
+NEVER = re.compile(r"unsubscribe|said no|not interested|do not contact|remove"
+                   r"|ha detto no|non interessat|non contattare|disiscri|pas int\u00e9ress|d\u00e9sinscri|kein interesse"
+                   r"|abmelden", re.I)
 
 TEMPLATES = {
     "timing": ("Checking back in, {first}",
@@ -52,6 +57,40 @@ TEMPLATES = {
     "undecided": ("Still on your list, {first}?",
                   "Hi {first}, we talked about {topic} a while back and I never heard where it landed. "
                   "Still something you want to fix? A yes or no is all I need.\n\n{me}"),
+}
+
+
+# ECL: the same four check-ins in French and German. me.lang picks one.
+TEMPLATES_BY_LANG = {
+    "en": TEMPLATES,
+    "fr": {
+        "timing": ("Je reviens vers vous",
+                   "Bonjour, lors de notre \u00e9change vous m'aviez dit que le moment n'\u00e9tait pas id\u00e9al. "
+                   "Est-ce plus simple maintenant pour {topic} ? Sinon, aucun souci, dites-le-moi et je n'insiste pas.\n\n{me}"),
+        "budget": ("Une fa\u00e7on plus simple de commencer",
+                   "Bonjour, la derni\u00e8re fois le prix bloquait. Nous proposons maintenant {plan_b}, si cela "
+                   "facilite les choses. Je vous l'explique volontiers, ou on en reste l\u00e0.\n\n{me}"),
+        "competitor": ("Comment \u00e7a se passe ?",
+                       "Bonjour, j'esp\u00e8re que tout se passe bien avec votre partenaire actuel. Si un besoin "
+                       "reste ouvert, je suis disponible. Sinon, pas besoin de r\u00e9pondre.\n\n{me}"),
+        "undecided": ("Toujours d'actualit\u00e9 ?",
+                      "Bonjour, nous avions parl\u00e9 de {topic} et je ne sais pas o\u00f9 vous en \u00eates. "
+                      "Est-ce toujours un sujet pour vous ? Un oui ou un non me suffit.\n\n{me}"),
+    },
+    "de": {
+        "timing": ("Ich melde mich wieder",
+                   "Guten Tag, bei unserem Gespr\u00e4ch passte der Zeitpunkt nicht. Ist es jetzt einfacher f\u00fcr "
+                   "{topic}? Wenn nicht, kein Problem, sagen Sie es kurz und ich lasse es.\n\n{me}"),
+        "budget": ("Ein einfacherer Einstieg",
+                   "Guten Tag, letztes Mal war der Preis das Hindernis. Wir haben jetzt {plan_b}, falls das "
+                   "hilft. Ich erkl\u00e4re es gern, oder wir lassen es dabei.\n\n{me}"),
+        "competitor": ("Wie l\u00e4uft es?",
+                       "Guten Tag, ich hoffe, es l\u00e4uft gut mit Ihrem jetzigen Partner. Falls noch etwas offen "
+                       "ist, bin ich da. Sonst ist keine Antwort n\u00f6tig.\n\n{me}"),
+        "undecided": ("Noch ein Thema?",
+                      "Guten Tag, wir hatten \u00fcber {topic} gesprochen und ich weiss nicht, wie es steht. "
+                      "Ist es noch ein Thema f\u00fcr Sie? Ein Ja oder Nein gen\u00fcgt.\n\n{me}"),
+    },
 }
 
 
@@ -151,7 +190,10 @@ def draft(data, deal_id, today):
     fields = {"first": c["name"].split()[0], "topic": deal["title"].lower(),
               "when": " until the %s" % m.group(1).lower() if m else "",
               "plan_b": me.get("plan_b") or "[fill: plan_b]", "me": (me.get("name") or "").split(" ")[0]}
-    subject, body = TEMPLATES[kind]
+    lang = (me.get("lang") or "en").lower()
+    subject, body = TEMPLATES_BY_LANG.get(lang, TEMPLATES)[kind]
+    if lang != "en":
+        fields["when"] = ""
     return {"to": c.get("email"), "subject": subject.format(**fields), "body": body.format(**fields), "kind": kind}
 
 

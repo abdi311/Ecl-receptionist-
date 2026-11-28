@@ -43,7 +43,10 @@ SLOW_SECONDS = 4.0
 BOOKING = re.compile(r"calendly\.com|acuityscheduling|zocdoc|mindbodyonline|booksy|vagaro|squareup\.com/appointments"
                      r"|square\.site/book|setmore|simplybook|schedulicity|janeapp|nexhealth|localmed|opencare"
                      r"|book (an |your )?(appointment|online|now|a class)|schedule (an |your )?(appointment|visit)"
-                     r"|request (an )?appointment|booking", re.I)
+                     r"|request (an )?appointment|booking"
+                     # ECL: French / German / Italian booking words
+                     r"|rendez-vous en ligne|prendre (un )?(rendez-vous|rdv)|r[ée]server en ligne|r[ée]servation en ligne"
+                     r"|termin (online )?(buchen|vereinbaren)|online-termin|prenota(re|zione) online", re.I)
 ORDERING = re.compile(r"toasttab|order\.online|square\.site|chownow|olo\.com|doordash|ubereats|grubhub"
                       r"|order (online|now|ahead|pickup)", re.I)
 ADS = re.compile(r"googleadservices|AW-\d{6,}|gtag\(\s*['\"]config['\"]\s*,\s*['\"]AW-|googleads\.g\.doubleclick", re.I)
@@ -60,8 +63,21 @@ GAPS = {
     "no-ordering": (2, "No online ordering"),
     "no-reviews": (1, "No reviews on site"),
     "no-site": (4, "No website found"),
+    "no-diag": (3, "No diagnostics / vehicle electronics work seen on the site"),
 }
-NEEDS_BOOKING = re.compile(r"dent|chiro|spa|salon|yoga|gym|fitness|clinic|physio|therapy|vet|groom|barber|studio|med", re.I)
+NEEDS_BOOKING = re.compile(r"dent|chiro|spa|salon|yoga|gym|fitness|clinic|physio|therapy|vet|groom|barber|studio|med"
+                           r"|garage|carross|auto|werkstatt|officina|m[ée]cani|pneu|reifen", re.I)
+# ECL: a workshop whose site never mentions electronics / diagnostics work may need a partner for it.
+NEEDS_DIAG = re.compile(r"garage|carross|auto|werkstatt|officina|m[ée]cani|pneu|reifen", re.I)
+DIAG = re.compile(r"diagnos|calculateur|reprogramm|programmation|codage|[ée]lectronique|\becu\b|steuerger|codier"
+                  r"|fahrzeugelektronik|elettronic|centralin|adas|calibrage|kalibrier", re.I)
+BLOCKED = re.compile(r"tunnel connection failed|agent proxy|proxy|403 forbidden|407", re.I)
+FOOTERS = {
+    "en": "Not interested? Reply \"no thanks\" and I won't email again.",
+    "fr": "Pas int\u00e9ress\u00e9 ? R\u00e9pondez \u00ab non merci \u00bb et je ne vous \u00e9crirai plus.",
+    "de": "Kein Interesse? Antworten Sie \u00abnein danke\u00bb und ich schreibe Ihnen nicht mehr.",
+    "it": "Non interessato? Risponda \u00abno grazie\u00bb e non le scriver\u00f2 pi\u00f9.",
+}
 NEEDS_ORDERING = re.compile(r"bakery|cafe|coffee|restaurant|pizza|deli|kitchen|bar\b|food|catering", re.I)
 
 
@@ -107,6 +123,8 @@ def analyze(page, seconds, business_type=""):
         gap("no-booking")
     if NEEDS_ORDERING.search(business_type or "") and not ORDERING.search(page):
         gap("no-ordering")
+    if NEEDS_DIAG.search(business_type or "") and not DIAG.search(page):
+        gap("no-diag")
     if not VIEWPORT.search(page):
         gap("not-mobile")
     if seconds is not None and seconds >= SLOW_SECONDS:
@@ -124,6 +142,10 @@ def audit(url, business_type=""):
     try:
         page, secs = fetch(url)
     except (urllib.error.URLError, OSError, ValueError) as e:
+        if BLOCKED.search(str(e)):
+            # ECL: our own network refused the request. That says nothing about their site: never claim "no site".
+            return {"url": url, "ok": False, "error": "not checked, network blocked here: " + str(e)[:80],
+                    "gaps": [], "title": None, "seconds": None, "unchecked": True}
         gaps, _ = analyze(None, None)
         return {"url": url, "ok": False, "error": str(e)[:120], "gaps": gaps, "title": None, "seconds": None}
     gaps, title = analyze(page, secs, business_type)
@@ -156,7 +178,9 @@ def add_leads(data, ranked, top, value, today):
         if email and P.suppressed(data, email):
             skipped.append((r["name"], "on the suppression list"))
             continue
-        cid = P.slug("%s %s" % ((r.get("who") or "").split(" ")[0], r["name"]))
+        first = (r.get("who") or "").split(" ")[0]
+        # ECL: a workshop often has no named contact; keep the contact id apart from the deal id
+        cid = P.slug("%s %s" % (first, r["name"])) if first else P.slug(r["name"]) + "-contact"
         if P.find(data["contacts"], cid) or any(c.get("email") == email for c in data["contacts"] if email):
             skipped.append((r["name"], "already on the board"))
             continue
@@ -170,28 +194,35 @@ def add_leads(data, ranked, top, value, today):
     return added, skipped
 
 
-def load_openers():
-    with open(OPENERS, encoding="utf-8") as fh:
+def lang_of(me, lang=None):
+    return (lang or me.get("lang") or "en").lower()
+
+
+def load_openers(lang="en"):
+    path = os.path.join(HERE, "openers.%s.json" % lang)
+    with open(path if lang != "en" and os.path.exists(path) else OPENERS, encoding="utf-8") as fh:
         return json.load(fh)
 
 
-def footer(me):
+def footer(me, lang="en"):
     if not me.get("address"):
-        raise ProspectError("No postal address in closer/pipeline.json (me.address). US law (CAN-SPAM) "
-                            "needs one in every commercial email. Add it: deals.py init or edit me.address.")
-    return "\n\n--\n%s, %s\n%s\nNot interested? Reply \"no thanks\" and I won't email again." % (
-        me.get("name") or "", me.get("company") or "", me["address"])
+        raise ProspectError("No postal address in closer/pipeline.json (me.address). Every commercial email needs "
+                            "the sender's real identity and address (CAN-SPAM in the US; in Switzerland LCD/UWG "
+                            "art. 3 al. 1 let. o). Add it: deals.py init or edit me.address.")
+    return "\n\n--\n%s, %s\n%s\n%s" % (
+        me.get("name") or "", me.get("company") or "", me["address"], FOOTERS.get(lang, FOOTERS["en"]))
 
 
 def short_name(company):
     """What people call the business in a sentence: "Harbor Lane Dental" -> "Harbor Lane".
     Keeps the full name when trimming would leave a single generic word."""
-    trimmed = re.sub(r"\s+(dental|fitness|co\.?|company|llc|inc\.?|ltd\.?|studio|spa|loft|bakery|group)\s*$", "",
+    trimmed = re.sub(r"\s+(dental|fitness|co\.?|company|llc|inc\.?|ltd\.?|studio|spa|loft|bakery|group"
+                     r"|sa|s\.a\.|s\u00e0rl|sarl|gmbh|ag)\s*$", "",
                      company, flags=re.I).strip()
     return trimmed if len(trimmed.split()) >= 2 else company
 
 
-def draft(data, openers, contact_id, gap=None, offer=None):
+def draft(data, openers, contact_id, gap=None, offer=None, lang=None):
     c = P.find(data["contacts"], contact_id)
     if c is None:
         raise ProspectError("No contact %s" % contact_id)
@@ -208,7 +239,7 @@ def draft(data, openers, contact_id, gap=None, offer=None):
     fields = {"first": c["name"].split()[0], "company": c.get("company") or c["name"],
               "short": short_name(c.get("company") or c["name"]),
               "offer": offer or me.get("offer") or "[fill: offer]", "me": (me.get("name") or "").split(" ")[0]}
-    body = t["body"].format(**fields) + footer(me)
+    body = t["body"].format(**fields) + footer(me, lang_of(me, lang))
     return {"to": c["email"], "subject": t["subject"].format(**fields), "body": body, "gap": key,
             "missing": re.findall(r"\[fill: (\w+)\]", body)}
 
@@ -258,6 +289,7 @@ def main(argv=None):
     s.add_argument("--contact", required=True)
     s.add_argument("--gap")
     s.add_argument("--offer")
+    s.add_argument("--lang", help="en, fr, de or it (default: me.lang in the pipeline, else en)")
     s = sub.add_parser("record")
     s.add_argument("--contact", required=True)
     s.add_argument("--text")
@@ -290,7 +322,8 @@ def main(argv=None):
             with open(a.out, "w", encoding="utf-8") as fh:
                 json.dump(ranked, fh, indent=2)
             for r in ranked:
-                print("%3d  %-30s %-20s %s" % (r["score"], r["name"][:30], (r.get("who") or "")[:20], r["why"] or "-"))
+                why = "not checked (network blocked here)" if r["audit"].get("unchecked") else (r["why"] or "-")
+                print("%3d  %-30s %-20s %s" % (r["score"], r["name"][:30], (r.get("who") or "")[:20], why))
             print("Saved %d leads to %s" % (len(ranked), a.out))
             return 0
         data = P.load(a.file)
@@ -304,7 +337,8 @@ def main(argv=None):
             for name, why in skipped:
                 print("  skipped %s: %s" % (name, why))
         elif a.cmd == "draft":
-            d = draft(data, load_openers(), a.contact, a.gap, a.offer)
+            lang = lang_of(data.get("me", {}), a.lang)
+            d = draft(data, load_openers(lang), a.contact, a.gap, a.offer, lang)
             print("To: %s\nSubject: %s\n\n%s" % (d["to"], d["subject"], d["body"]))
             if d["missing"]:
                 print("\nFill before it can go: " + ", ".join(d["missing"]))

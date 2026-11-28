@@ -40,7 +40,12 @@ OBJECTIONS = os.path.join(HERE, "objections.json")
 LINE_RE = re.compile(r"^\s*(?:\[?\d{1,2}:\d{2}(?::\d{2})?\]?\s*)?([^:]{1,40}):\s*(.+?)\s*$")
 BUYING = re.compile(r"how soon|when (can|could) (we|you) start|what('s| is) (the )?next step|send (me )?(the|a) "
                     r"(contract|agreement|invoice)|how do (we|i) (get started|sign up|start)|sounds good|let'?s do it"
-                    r"|i'?m in\b|where do i sign|can we start", re.I)
+                    r"|i'?m in\b|where do i sign|can we start"
+                    # ECL: French / German
+                    r"|quand (est-ce qu'on|peut-on|pouvez-vous) commencer|on commence quand|c'est quoi la suite"
+                    r"|envoyez(-moi)? (le contrat|l'offre|une offre|un devis)|[çc]a me (va|convient)|on y va"
+                    r"|wann k[öo]nnen wir (starten|anfangen|beginnen)|schicken sie (mir )?(den vertrag|eine offerte|das angebot)"
+                    r"|wie geht es weiter|klingt gut|machen wir", re.I)
 QUESTION = re.compile(r"\?\s*$|^(how|what|when|where|why|who|can|could|do|does|is|are|will|would)\b", re.I)
 
 
@@ -57,8 +62,9 @@ def _pipeline():
 P = _pipeline()
 
 
-def load_objections():
-    with open(OBJECTIONS, encoding="utf-8") as fh:
+def load_objections(lang="en"):
+    path = os.path.join(HERE, "objections.%s.json" % (lang or "en").lower())
+    with open(path if os.path.exists(path) else OBJECTIONS, encoding="utf-8") as fh:
         lib = json.load(fh)
     for o in lib.values():
         o["re"] = re.compile("|".join(r"\b%s\b" % h for h in o["hear"]), re.I)
@@ -177,6 +183,7 @@ def review(lines, me, lib):
 def main(argv=None):
     p = argparse.ArgumentParser(description="Tells you what to say next on a sales call.")
     p.add_argument("--file", default=os.path.join("closer", "pipeline.json"), help="for your offer (me)")
+    p.add_argument("--lang", help="en, fr or de: the language of the call (default: me.lang, else en)")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("listen")
     s.add_argument("--captions", required=True)
@@ -188,7 +195,7 @@ def main(argv=None):
     s.add_argument("--captions", required=True)
     s.add_argument("--me", default="You")
     a = p.parse_args(argv)
-    lib = load_objections()
+    lib = load_objections(a.lang or offer_from(a.file).get("lang") or "en")
     offer = offer_from(a.file)
     if a.cmd == "card":
         if a.objection not in lib:

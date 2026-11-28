@@ -1,0 +1,22 @@
+{
+  "no-diag": {
+    "subject": "Diagnostic et électronique automobile : une idée pour {company}",
+    "body": "Bonjour,\n\nEn parcourant le site de {company}, je n'ai pas vu de mention de diagnostic électronique ou de programmation de calculateurs. Je me trompe peut-être.\n\nNous proposons {offer} aux garages du Valais et du canton de Vaud. Est-ce qu'un appel de 15 minutes aurait du sens pour voir si une collaboration vous intéresse ?\n\nMeilleures salutations,\n{me}"
+  },
+  "no-booking": {
+    "subject": "Rendez-vous en ligne : une idée pour {company}",
+    "body": "Bonjour,\n\nIl me semble que le site de {company} ne permet pas encore de prendre rendez-vous en ligne. Que se passe-t-il quand un client veut réserver le soir, quand l'atelier est fermé ?\n\nNous proposons {offer} aux garages de la région. Est-ce qu'un appel de 15 minutes aurait du sens ?\n\nMeilleures salutations,\n{me}"
+  },
+  "not-mobile": {
+    "subject": "Une idée pour {company}",
+    "body": "Bonjour,\n\nJ'ai ouvert le site de {company} sur mon téléphone et il est difficile à utiliser, alors que la plupart des clients cherchent un garage depuis leur mobile.\n\nNous proposons {offer} aux garages de la région. Est-ce qu'un appel de 15 minutes aurait du sens ?\n\nMeilleures salutations,\n{me}"
+  },
+  "no-site": {
+    "subject": "Une idée pour {company}",
+    "body": "Bonjour,\n\nJ'ai cherché le site de {company} sans réussir à l'ouvrir, et les clients qui vous cherchent tombent peut-être sur une page vide.\n\nNous proposons {offer} aux garages de la région. Est-ce qu'un appel de 15 minutes aurait du sens ?\n\nMeilleures salutations,\n{me}"
+  },
+  "generic": {
+    "subject": "Collaboration avec {company}",
+    "body": "Bonjour,\n\nNous proposons {offer} aux garages du Valais et du canton de Vaud, et j'aimerais savoir si une collaboration avec {company} pourrait vous intéresser.\n\nEst-ce qu'un appel de 15 minutes aurait du sens ?\n\nMeilleures salutations,\n{me}"
+  }
+}

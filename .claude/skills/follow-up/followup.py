@@ -122,9 +122,14 @@ def due_report(data, today):
     return sorted(people, key=lambda p: (order[p["state"]], p["name"]))
 
 
-def load_templates():
-    with open(TEMPLATES, encoding="utf-8") as fh:
+def load_templates(lang="en"):
+    path = os.path.join(HERE, "templates.%s.json" % (lang or "en").lower())
+    with open(path if os.path.exists(path) else TEMPLATES, encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def lang_of(data, lang=None):
+    return (lang or data.get("me", {}).get("lang") or "en").lower()
 
 
 def opening_subject(data, contact_id):
@@ -196,7 +201,12 @@ def record(data, contact_id, text, approval, when, subject=None):
 
 
 TIME_RE = re.compile(r"\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b.*?\b(at\s+)?\d{1,2}(:\d{2})?\s*(am|pm)?\b"
-                     r"|\b\d{1,2}(:\d{2})?\s*(am|pm)\b.*\bworks\b|\bworks\b", re.I)
+                     r"|\b\d{1,2}(:\d{2})?\s*(am|pm)\b.*\bworks\b|\bworks\b"
+                     # ECL: French / German / Italian days and 24-hour times
+                     r"|\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|montag|dienstag|mittwoch|donnerstag|freitag"
+                     r"|samstag|luned|marted|mercoled|gioved|venerd|sabato|demain|morgen|domani)\w*\b.*?\d{1,2}\s*(h|uhr|:\d{2})"
+                     r"|\b\d{1,2}\s*h\s*\d{0,2}\b.*\b(me va|marche|convient)\b|\b(passt|geht) (mir|uns|gut)\b"
+                     r"|\b(ça|ca) me va\b|\bva bene\b", re.I)
 
 
 def log_reply(data, contact_id, text, when):
@@ -247,6 +257,7 @@ def main(argv=None):
     s.add_argument("--contact", required=True)
     s.add_argument("--template")
     s.add_argument("--hook")
+    s.add_argument("--lang", help="en, fr, de or it (default: me.lang)")
     s.add_argument("--today")
     s = sub.add_parser("record")
     s.add_argument("--contact", required=True)
@@ -264,11 +275,12 @@ def main(argv=None):
     s.add_argument("--contact", required=True)
     s.add_argument("--said")
     s.add_argument("--today")
-    sub.add_parser("templates")
+    s = sub.add_parser("templates")
+    s.add_argument("--lang")
     a = p.parse_args(argv)
     try:
         if a.cmd == "templates":
-            for k, t in load_templates().items():
+            for k, t in load_templates(getattr(a, 'lang', None) or 'en').items():
                 print("%-14s %s" % (k, t["use"]))
             return 0
         data = P.load(a.file)
@@ -287,7 +299,7 @@ def main(argv=None):
                         print("  %s (%s): %s" % (st["name"], st["company"], st["reason"]))
                     print("")
         elif a.cmd == "draft":
-            d = draft(data, load_templates(), a.contact, P.today_arg(a.today), a.template, a.hook)
+            d = draft(data, load_templates(lang_of(data, a.lang)), a.contact, P.today_arg(a.today), a.template, a.hook)
             print("To: %s\nSubject: %s\n\n%s" % (d["to"], d["subject"], d["body"]))
             if d["missing"]:
                 print("\nFill before it can go: " + ", ".join(d["missing"]))

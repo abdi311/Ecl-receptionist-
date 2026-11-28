@@ -1,0 +1,22 @@
+{
+  "followup-1": {
+    "use": "2 Tage nach der ersten Nachricht: kurz nachfassen",
+    "subject": "Re: Zusammenarbeit mit {company}",
+    "body": "Guten Tag, ich hole meine Nachricht kurz nach oben, falls sie untergegangen ist.\n\n{me}"
+  },
+  "followup-2": {
+    "use": "2 Tage nach Follow-up 1: etwas Konkretes und Wahres bieten",
+    "subject": "Re: Zusammenarbeit mit {company}",
+    "body": "Guten Tag, {hook}\n\n{me}"
+  },
+  "followup-3": {
+    "use": "4 Tage nach Follow-up 2: die letzte Nachricht, und sie sagt es",
+    "subject": "Re: Zusammenarbeit mit {company}",
+    "body": "Guten Tag, soll ich das Thema abschliessen, oder passt {hook} für ein kurzes Gespräch? Beide Antworten sind in Ordnung, und das ist meine letzte Nachricht.\n\n{me}"
+  },
+  "confirm-time": {
+    "use": "sie haben eine Zeit genannt: bestätigen und Einladung ankündigen",
+    "subject": "Re: Zusammenarbeit mit {company}",
+    "body": "{hook} passt, danke. Ich schicke Ihnen gleich die Einladung. Bis dann!\n\n{me}"
+  }
+}

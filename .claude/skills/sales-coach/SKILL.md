@@ -14,6 +14,11 @@ argument-hint: "[listen | card <objection> | review]"
 
 # sales-coach
 
+> **ECL:** prima di usare questa skill leggi `${CLAUDE_SKILL_DIR}/../pipeline/ECL.md` (officine in Vallese e Vaud,
+> messaggi in francese o tedesco, regole svizzere). Claude non invia mai nulla: prepara solo bozze dopo il
+> "sì" dell'utente per quel messaggio, e l'utente preme Invia. Questa regola prevale su ogni passo qui sotto
+> che parla di invio tramite il connettore Gmail.
+
 The coach sits beside the user on a live call, reads the captions as they appear, and answers one
 question the whole time: what do I say next? It never speaks on the call. It only shows the user a card.
 

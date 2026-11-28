@@ -13,6 +13,11 @@ argument-hint: "<contact>"
 
 # researcher
 
+> **ECL:** prima di usare questa skill leggi `${CLAUDE_SKILL_DIR}/../pipeline/ECL.md` (officine in Vallese e Vaud,
+> messaggi in francese o tedesco, regole svizzere). Claude non invia mai nulla: prepara solo bozze dopo il
+> "sì" dell'utente per quel messaggio, e l'utente preme Invia. Questa regola prevale su ogni passo qui sotto
+> che parla di invio tramite il connettore Gmail.
+
 Five minutes of reading turns a cold call into a conversation. The Researcher reads what the business
 says about itself and gives the user three true things to talk about and the right questions to ask.
 

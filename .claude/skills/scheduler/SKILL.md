@@ -12,6 +12,11 @@ argument-hint: "[parse <reply> | free | book <contact> <time>]"
 
 # scheduler
 
+> **ECL:** prima di usare questa skill leggi `${CLAUDE_SKILL_DIR}/../pipeline/ECL.md` (officine in Vallese e Vaud,
+> messaggi in francese o tedesco, regole svizzere). Claude non invia mai nulla: prepara solo bozze dopo il
+> "sì" dell'utente per quel messaggio, e l'utente preme Invia. Questa regola prevale su ogni passo qui sotto
+> che parla di invio tramite il connettore Gmail.
+
 The moment someone says yes to a call, the Scheduler gets it on both calendars before the moment
 passes. One booked call is worth more than ten more follow-ups.
 

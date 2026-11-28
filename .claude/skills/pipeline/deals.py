@@ -30,6 +30,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 DEFAULT_FILE = os.path.join("closer", "pipeline.json")
 VERSION = 1
@@ -52,16 +53,35 @@ NO_PATTERNS = [r"\bnot interested\b", r"\bno,? thanks?\b", r"\bno thank you\b", 
                r"\bdo ?n[o']?t (contact|email|message|call|reach out)\b", r"\bplease stop\b",
                r"\bleave me alone\b", r"\bnot a (good )?fit\b", r"\bwe('re| are) all set\b",
                r"\bwent with (someone|another|a different)\b", r"\bno longer (interested|needed)\b",
-               r"\bpass on this\b", r"\bnot for us\b", r"\bwrong person\b", r"\bspam\b"]
+               r"\bpass on this\b", r"\bnot for us\b", r"\bwrong person\b", r"\bspam\b",
+               # ECL: French, German and Italian (Valais, Vaud, Oberwallis)
+               r"\bpas int[ée]ress[ée]e?s?\b", r"\bnon,? merci\b", r"\bd[ée]sinscri", r"\bd[ée]sabonn",
+               r"\bne (plus )?(me|nous) (contacte[rz]|[ée]cri(re|vez)|relance[rz])\b", r"\bretirez[- ](moi|nous)\b",
+               r"\bne (m|nous)['’ ]?int[ée]resse(nt)? pas\b", r"\bpas pour nous\b", r"\bpas besoin\b",
+               r"\bkein(e|en)? interesse\b", r"\bnein,? danke\b", r"\babmelden\b", r"\bkein bedarf\b",
+               r"\bkeine (weiteren )?(e-?mails|nachrichten|werbung)\b", r"\bnicht (mehr )?(kontaktieren|anschreiben)\b",
+               r"\bentfernen sie (mich|uns)\b", r"\bnon (sono |siamo )?interessat[oiae]\b", r"\bno,? grazie\b",
+               r"\bcancella(te)?mi\b", r"\bdisiscriv", r"\bnon (mi|ci) (contatt|scriv)", r"\bnon ci interessa\b",
+               r"^\s*stop\b"]
 NO_RE = re.compile("|".join(NO_PATTERNS), re.I)
 UNSUB_RE = re.compile(r"\bunsubscribe\b|\bremove me\b|\btake me off\b|\bstop (emailing|messaging|contacting)\b"
-                      r"|\bdo ?n[o']?t (contact|email|message|call)\b|\bplease stop\b|\bleave me alone\b|\bspam\b", re.I)
+                      r"|\bdo ?n[o']?t (contact|email|message|call)\b|\bplease stop\b|\bleave me alone\b|\bspam\b"
+                      r"|\bd[ée]sinscri|\bd[ée]sabonn|\bne (plus )?(me|nous) (contacte[rz]|[ée]cri(re|vez)|relance[rz])\b"
+                      r"|\bretirez[- ](moi|nous)\b|\babmelden\b|\bkeine (weiteren )?(e-?mails|nachrichten|werbung)\b"
+                      r"|\bnicht (mehr )?(kontaktieren|anschreiben)\b|\bentfernen sie (mich|uns)\b"
+                      r"|\bcancella(te)?mi\b|\bdisiscriv|\bnon (mi|ci) (contatt|scriv)|^\s*stop\b", re.I | re.M)
 
 YES_WORDS = ("yes", "y", "send", "send it")
 BATCH_WORDS = {"all", "every", "everyone", "everybody", "everything", "rest", "remaining", "them", "both",
-               "bulk", "batch", "each", "others", "these", "those"}
+               "bulk", "batch", "each", "others", "these", "those",
+               # ECL: Italian, the user's language
+               "tutti", "tutte", "tutto", "tutta", "entrambi", "entrambe", "altri", "altre", "restanti", "ognuno",
+               "ciascuno", "ciascuna", "questi", "queste", "quelli", "quelle"}
 DOUBT_WORDS = {"no", "not", "dont", "don't", "wait", "cancel", "stop", "but", "maybe", "later", "hold",
-               "unless", "if", "tomorrow", "after", "before", "change", "edit"}
+               "unless", "if", "tomorrow", "after", "before", "change", "edit",
+               "non", "aspetta", "annulla", "ma", "però", "pero", "forse", "dopo", "domani", "prima", "cambia",
+               "modifica", "se", "tranne", "fermo", "ferma"}
+YES_FIRST = ("yes", "y", "sì", "si")
 
 
 def parse_yes(reply):
@@ -72,9 +92,9 @@ def parse_yes(reply):
         return False, "no reply"
     if text.endswith("?"):
         return False, "that is a question, not a yes"
-    words = re.findall(r"[a-z']+", text)
-    if not words or words[0] not in ("yes", "y"):
-        return False, "only an explicit 'yes' sends a message (got %r)" % reply
+    words = re.findall(r"[a-zàâäçéèêëîïìíôöòóùûüú']+", text)
+    if not words or words[0] not in YES_FIRST:
+        return False, "only an explicit 'yes' or 'sì' sends a message (got %r)" % reply
     if BATCH_WORDS & set(words):
         return False, "one yes per message: say yes to each one on its own"
     if DOUBT_WORDS & set(words[1:]):
@@ -87,7 +107,8 @@ class PipelineError(Exception):
 
 
 def slug(text):
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "-", ascii_text.lower()).strip("-")
 
 
 def today_arg(value):
@@ -101,8 +122,11 @@ def empty(me=None):
 def load(path=DEFAULT_FILE):
     if not os.path.exists(path):
         raise PipelineError("No %s yet. Run: deals.py init" % path)
+    global CURRENCY
     with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
+        data = json.load(fh)
+    CURRENCY = (data.get("me") or {}).get("currency") or "$"
+    return data
 
 
 def save(data, path=DEFAULT_FILE):
@@ -273,8 +297,13 @@ def move(data, deal_id, stage, today, reason=None, next_step=None):
     return d
 
 
+CURRENCY = "$"  # ECL: set from me.currency when the pipeline is loaded ("CHF" prints CHF 2'500)
+
+
 def money(n):
-    return "${:,.0f}".format(n)
+    if CURRENCY == "$":
+        return "${:,.0f}".format(n)
+    return "%s %s" % (CURRENCY, "{:,.0f}".format(n).replace(",", "'"))
 
 
 def board(data, today):
@@ -320,7 +349,8 @@ def main(argv=None):
     p.add_argument("--file", default=DEFAULT_FILE)
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("init")
-    for k in ("name", "company", "email", "address", "timezone", "phone", "offer", "price", "plan_b", "value_line", "proof"):
+    for k in ("name", "company", "email", "address", "timezone", "phone", "offer", "price", "plan_b", "value_line", "proof",
+              "lang", "currency"):
         s.add_argument("--" + k)
     s = sub.add_parser("contact")
     for k in ("id", "name", "title", "company", "email", "phone", "website", "source", "notes"):
@@ -346,7 +376,7 @@ def main(argv=None):
         if a.cmd == "init":
             if os.path.exists(a.file):
                 raise PipelineError("%s already exists; nothing changed." % a.file)
-            me = {k: getattr(a, k) for k in ("name", "company", "email", "address", "timezone", "phone", "offer", "price", "plan_b", "value_line", "proof")}
+            me = {k: getattr(a, k) for k in ("name", "company", "email", "address", "timezone", "phone", "offer", "price", "plan_b", "value_line", "proof", "lang", "currency")}
             save(empty(me), a.file)
             print("Created %s" % a.file)
             if not me.get("address"):

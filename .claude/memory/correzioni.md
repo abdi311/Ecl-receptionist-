@@ -2,6 +2,19 @@
 
 Errori risolti, correzioni dell'utente e soluzioni riutilizzabili. Più recenti in cima.
 
+### 2026-11-28 – `/plugin` non disponibile nell'ambiente Cloud
+- **Problema:** `/plugin marketplace add owner/repo` risponde "isn't available in this environment".
+- **Soluzione:** `git clone` del repository in una cartella temporanea, revisione del codice, poi copia
+  delle cartelle skill in `.claude/skills/` del progetto e commit. Le skill vengono caricate da sole.
+- **Dove:** installazione di skill e plugin.
+
+### 2026-11-28 – Script Python che leggono siti: "Tunnel connection failed: 403"
+- **Problema:** gli script (es. `leads.py audit`) non riescono ad aprire siti esterni.
+- **Causa:** la rete dell'ambiente Cloud consente solo host autorizzati (proxy 403).
+- **Soluzione:** non trattare l'errore come "sito assente"; per ECL `leads.py` ora scrive "not checked".
+  Leggere i siti con la ricerca web, Claude in Chrome o eseguendo gli script sul computer dell'utente.
+- **Dove:** `.claude/skills/prospector/leads.py`, `.claude/skills/researcher/brief.py`.
+
 ### 2026-11-15 – App GitHub mobile: "Unable to merge – Cannot merge at this time"
 - **Problema:** l'app GitHub su Android non permetteva di unire la PR #2.
 - **Causa:** limite dell'app; per l'API la PR era "clean" (nessun conflitto, nessuna regola, nessun controllo).

@@ -31,20 +31,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join("closer", "research")
 UA = "CloserSkill/1.0 (+https://github.com/Jakeschincariol/closer-skill; reads public pages only)"
 MAX_PAGES = 4
-WANT = re.compile(r"\b(about|our story|services|treatments|what we do|menu|team|staff|meet|doctors?|contact|pricing)\b", re.I)
+WANT = re.compile(r"\b(about|our story|services|treatments|what we do|menu|team|staff|meet|doctors?|contact|pricing"
+                  r"|\u00e0 propos|qui sommes-nous|prestations|nos services|\u00e9quipe|atelier|tarifs"
+                  r"|\u00fcber uns|leistungen|dienstleistungen|kontakt|preise|werkstatt"
+                  r"|chi siamo|servizi|contatti|squadra)\b", re.I)
 
 TAG_RE = re.compile(r"<[^>]+>")
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
 DESC_RE = re.compile(r"<meta[^>]+name=[\"']description[\"'][^>]+content=[\"']([^\"']*)[\"']", re.I)
 HEAD_RE = re.compile(r"<h([12])[^>]*>(.*?)</h\1>", re.I | re.S)
 LINK_RE = re.compile(r"<a[^>]+href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
-PHONE_RE = re.compile(r"(?:\+1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b")
+PHONE_RE = re.compile(r"(?:\+41|0041)\s?\(?0?\)?\s?\d{2}\s?\d{3}\s?\d{2}\s?\d{2}\b|\b0\d{2}\s?\d{3}\s?\d{2}\s?\d{2}\b"
+                      r"|(?:\+1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b")
 EMAIL_RE = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
-SINCE_RE = re.compile(r"\b(?:since|established|est\.?|founded in|serving [^.]{0,40} since)\s*(19\d\d|20\d\d)\b", re.I)
+SINCE_RE = re.compile(r"\b(?:since|established|est\.?|founded in|serving [^.]{0,40} since"
+                      r"|depuis|fond\u00e9e? en|seit|gegr\u00fcndet|dal|fondata nel)\s*(19\d\d|20\d\d)\b", re.I)
 RATING_RE = re.compile(r"\"ratingValue\"\s*:\s*\"?([\d.]+)\"?.{0,120}?\"reviewCount\"\s*:\s*\"?(\d+)", re.I | re.S)
 SOCIAL_RE = re.compile(r"https?://(?:www\.)?(facebook|instagram|linkedin|tiktok|youtube|x|twitter|yelp)\.com/[^\"'\s<>]+", re.I)
 TOOLS = {"booking": re.compile(r"calendly|acuityscheduling|zocdoc|mindbody|booksy|vagaro|setmore|janeapp|nexhealth"
-                               r"|book (an |your )?(appointment|online|now)", re.I),
+                               r"|book (an |your )?(appointment|online|now)"
+                               r"|rendez-vous en ligne|prendre (un )?(rendez-vous|rdv)|termin (online )?(buchen|vereinbaren)", re.I),
+         "diagnostics / electronics": re.compile(r"diagnos|calculateur|reprogramm|programmation|codage|\becu\b"
+                                                 r"|steuerger|codier|fahrzeugelektronik|adas|calibrage|kalibrier", re.I),
          "ordering": re.compile(r"toasttab|chownow|order\.online|order (online|now)", re.I),
          "google ads tag": re.compile(r"googleadservices|AW-\d{6,}", re.I),
          "chat widget": re.compile(r"intercom|drift\.com|tawk\.to|livechat|podium", re.I)}

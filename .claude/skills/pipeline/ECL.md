@@ -1,0 +1,100 @@
+# Profilo ECL per le skill Closer
+
+Configurazione delle 11 skill Closer per ECL. Vale per tutte le skill: ogni `SKILL.md` rimanda qui.
+Aggiornato: 2026-11-28.
+
+## Regola n. 1: nessun invio senza autorizzazione
+
+Decisione dell'utente (2026-11-28). Prevale su qualsiasi passo delle singole skill.
+
+- Claude non invia mai email, messaggi, inviti o contratti. Prepara solo **bozze** (bozza Gmail,
+  file `.ics`, PDF) e l'utente preme Invia dal proprio account.
+- Non usare mai l'invio diretto del connettore Gmail (`send_message`, `reply`, `forward`), nemmeno dopo
+  un "sì". Le frasi delle skill tipo "or sent through the Gmail connector right after that yes" non
+  valgono per ECL.
+- Prima di creare ogni bozza serve un "sì" (o "yes") scritto dall'utente per **quel** messaggio.
+  "ok", "va bene", "sì a tutti", "sì, ma..." vengono rifiutati anche dagli script.
+- Un evento in calendario si crea solo dopo il "sì" per quell'evento.
+- Le esecuzioni programmate (es. ogni mattina) possono solo elencare e preparare bozze, mai inviare.
+- Dopo che l'utente ha inviato, si registra con `record --approval "<il suo sì, parola per parola>"`.
+
+## Obiettivo
+
+Trovare nuovi clienti e collaborazioni con officine automobilistiche (garage, carrozzerie, gommisti,
+officine indipendenti e di marca) nel **Canton Vallese (VS)** e nel **Canton Vaud (VD)**.
+
+| Zona | Lingua dei messaggi | Località principali |
+|---|---|---|
+| Vallese romando | francese (`fr`) | Sion, Sierre, Martigny, Monthey, Conthey, Saint-Maurice |
+| Alto Vallese (Oberwallis) | tedesco (`de`) | Brig-Glis, Visp, Naters, Leuk, Zermatt |
+| Vaud | francese (`fr`) | Lausanne, Vevey, Montreux, Yverdon, Nyon, Morges, Aigle, Payerne |
+
+## Offerta (da confermare con l'utente)
+
+Lo script non inventa nulla: i campi `offer`, `price`, `plan_b`, `value_line`, `proof` vanno chiesti
+all'utente e devono essere veri. Due possibili linee, da confermare:
+
+1. **Collaborazione diagnosi ed elettronica** (diagnosi avanzata, programmazione e codifica centraline,
+   ricerca guasti elettrici, calibrazione ADAS) per le officine che non lo fanno in casa.
+   Il segnale `no-diag` del prospector segnala i siti che non parlano di diagnosi/elettronica.
+2. **Receptionist multilingue / prenotazione online** (progetto `PROJECTS/ecl-receptionist/`).
+   Attenzione: è ancora un prototipo; non proporlo come prodotto pronto finché l'utente non lo decide.
+   Il segnale `no-booking` segnala i siti senza prenotazione online.
+
+`proof` resta vuoto finché non c'è un caso reale e verificabile: il coach non inventa referenze.
+
+## Prima configurazione
+
+Chiedere all'utente ogni valore tra `[...]`; non indovinare. Poi:
+
+```bash
+python3 .claude/skills/pipeline/deals.py init --name "[nome e cognome]" --company "[ragione sociale ECL]" \
+    --email "[email da cui vende]" --address "[indirizzo postale completo]" --timezone Europe/Zurich \
+    --currency CHF --lang fr --offer "[offerta in francese]" --price "[prezzo in CHF]" \
+    --plan_b "[opzione più piccola, in francese]" --value_line "[una frase vera su cosa rende]"
+```
+
+`--lang fr` vale per VS romando e VD. Per l'Alto Vallese passare `--lang de` ai comandi `draft`
+(prospector, follow-up) e `--lang de` al coach durante la chiamata.
+
+## Ricerca dei contatti (prospector)
+
+- Fonti pubbliche: Google Maps, local.ch / search.ch, siti delle officine, Zefix (registro di commercio),
+  elenchi pubblici dei membri UPSA/AGVS sezioni Valais e Vaud.
+- Solo dati aziendali pubblici: email e telefono pubblicati sul sito dell'officina. Mai indirizzi
+  personali indovinati, mai liste comprate, niente dietro login.
+- `closer/leads.csv` con colonne `name, who, type, email, website, city`; in `type` scrivere
+  "Garage", "Carrosserie", "Autowerkstatt" ecc. così scattano i segnali per officine.
+- Massimo consigliato per ECL: **10 primi messaggi al giorno**, tutti personalizzati (lo script ne
+  accetta fino a 50).
+
+## Regole svizzere (non è consulenza legale)
+
+- **LCD/UWG art. 3 cpv. 1 lett. o**: la pubblicità di massa per email senza consenso è sleale. Ogni
+  messaggio deve essere individuale (una officina, un messaggio scritto per lei), indicare il mittente
+  vero e offrire un modo semplice per rifiutare. Il piè di pagina con nome, ditta, indirizzo e
+  "Répondez « non merci »" / "Antworten Sie «nein danke»" viene aggiunto dallo script.
+- **nLPD/nDSG** (protezione dei dati): raccogliere solo dati aziendali necessari, cancellare o bloccare
+  su richiesta. Una richiesta di stop ("ne plus nous contacter", "nicht mehr kontaktieren",
+  "STOP", ...) mette l'indirizzo nella lista di soppressione per sempre.
+- In caso di dubbio su un caso concreto, sentire un consulente.
+
+## Lingue riconosciute dagli script
+
+- Rifiuti e disiscrizioni in francese, tedesco, italiano e inglese (`pipeline/deals.py`).
+- Orari: "jeudi à 14h", "Donnerstag um 14 Uhr", "giovedì alle 15:00", "le 3 décembre", 24 ore.
+- Modelli: `prospector/openers.fr.json` e `.de.json`, `follow-up/templates.fr.json` e `.de.json`,
+  `sales-coach/objections.fr.json` e `.de.json`, win-back in `win-back/winback.py`.
+- Importi in CHF con `--currency CHF` (es. CHF 2'500).
+
+## Limiti noti
+
+- **Rete dell'ambiente Cloud**: i siti esterni sono bloccati, quindi `leads.py rank/audit` e
+  `brief.py` qui non leggono i siti. Il risultato è "not checked (network blocked here)", mai
+  "sito assente". Alternative: ricerca web di Claude, Claude in Chrome, oppure eseguire gli script sul
+  computer dell'utente. Mai scrivere in un'email un difetto del sito non verificato.
+- **Dati `closer/`**: esclusi da Git (contengono contatti). Nell'ambiente Cloud si perdono quando il
+  container viene eliminato. Dove conservarli è una decisione aperta (vedi
+  `PROJECTS/ecl-prospezione/TODO.md`).
+- **Contratti e proposte** (`contract-writer`, `proposal-writer`): modelli in inglese pensati per gli
+  USA. Da non usare con officine svizzere senza traduzione e revisione legale.

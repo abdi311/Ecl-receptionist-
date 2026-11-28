@@ -13,6 +13,11 @@ argument-hint: "[month YYYY-MM | rates | health]"
 
 # forecaster
 
+> **ECL:** prima di usare questa skill leggi `${CLAUDE_SKILL_DIR}/../pipeline/ECL.md` (officine in Vallese e Vaud,
+> messaggi in francese o tedesco, regole svizzere). Claude non invia mai nulla: prepara solo bozze dopo il
+> "sì" dell'utente per quel messaggio, e l'utente preme Invia. Questa regola prevale su ogni passo qui sotto
+> che parla di invio tramite il connettore Gmail.
+
 The Forecaster answers the question every owner asks on Monday: how much money is actually coming in
 this month? It shows its working, so the number can be trusted or argued with.
 

@@ -1,0 +1,90 @@
+{
+  "price": {
+    "label": "Objection : prix",
+    "hear": [
+      "trop cher",
+      "c'est cher",
+      "hors budget",
+      "pas (le |de )?budget",
+      "moins cher",
+      "(un )?rabais",
+      "(une )?r[ée]duction",
+      "[çc]a co[uû]te",
+      "prix (est )?(trop )?[ée]lev[ée]",
+      "on n'a pas les moyens"
+    ],
+    "say": "Je comprends. {value_line} On pourrait commencer par {plan_b} ?",
+    "why": "D'abord être d'accord, puis comparer le prix à ce qu'il rapporte, puis proposer un premier pas plus petit. Ne jamais baisser le prix sans changer ce qui est inclus."
+  },
+  "timing": {
+    "label": "Objection : moment",
+    "hear": [
+      "pas le (bon )?moment",
+      "pas maintenant",
+      "trop de travail",
+      "p[ée]riode charg[ée]e",
+      "(l'an|l'ann[ée]e) prochain",
+      "plus tard",
+      "pas encore",
+      "on est d[ée]bord[ée]s",
+      "rappelez(-moi)? (plus tard|dans)"
+    ],
+    "say": "Je comprends. Qu'est-ce qui devrait changer pour que ce soit le bon moment ? Si vous voulez, on fixe une date et je reviens vers vous à ce moment-là.",
+    "why": "Vérifier si le moment est la vraie raison. Si oui, convenir d'une date et laisser /win-back revenir à ce moment."
+  },
+  "think": {
+    "label": "Objection : besoin de réfléchir",
+    "hear": [
+      "(je vais|on va|laissez-moi) (y )?r[ée]fl[ée]chir",
+      "j'y r[ée]fl[ée]chis",
+      "je vous recontacte",
+      "je reviens vers vous"
+    ],
+    "say": "Bien sûr. Pour vous aider à y voir clair : c'est plutôt le prix, le moment, ou la question de savoir si ça marchera pour votre atelier ?",
+    "why": "« Je vais réfléchir » cache souvent une seule vraie question. La demander une fois, gentiment."
+  },
+  "authority": {
+    "label": "Objection : quelqu'un d'autre décide",
+    "hear": [
+      "(je dois|il faut que je) (en )?parler (à|a|avec)",
+      "mon (associ[ée]|patron|chef)",
+      "le patron",
+      "ce n'est pas moi qui d[ée]cide",
+      "(la )?direction"
+    ],
+    "say": "Logique. Qu'est-ce qu'il voudra savoir ? Je peux vous envoyer un résumé d'une page, ou on prend 15 minutes ensemble avec lui cette semaine.",
+    "why": "Aider la personne à vendre en interne, ou rencontrer celui qui décide."
+  },
+  "incumbent": {
+    "label": "Objection : a déjà quelqu'un",
+    "hear": [
+      "on a d[ée]j[àa] (quelqu'un|un partenaire|un fournisseur|ce qu'il faut)",
+      "on travaille d[ée]j[àa] avec",
+      "on le fait (d[ée]j[àa] )?en interne",
+      "on a (notre|nos) (propre|propres) (outil|outils|valise)"
+    ],
+    "say": "Très bien, ça veut dire que c'est important pour vous. Qu'est-ce que vous aimeriez qu'ils fassent mieux, ou quels véhicules vous posent encore problème ?",
+    "why": "Ne pas critiquer le partenaire actuel. Chercher le cas que personne ne couvre."
+  },
+  "proof": {
+    "label": "Objection : est-ce que ça marche ?",
+    "hear": [
+      "est-ce que [çc]a marche",
+      "vous avez des (r[ée]f[ée]rences|exemples)",
+      "(je ne suis|pas) (pas )?s[uû]r que [çc]a marche",
+      "des preuves"
+    ],
+    "say": "Bonne question. Voici un cas concret : {proof}. Je vous l'envoie ?",
+    "why": "Un fait vrai et vérifiable vaut plus qu'une promesse. Si {proof} est vide, ne rien inventer."
+  },
+  "send_info": {
+    "label": "Esquive : envoyez-moi de la doc",
+    "hear": [
+      "envoyez(-moi)? (de la |une )?(doc|documentation|brochure|plaquette|infos?)",
+      "(un|par) e-?mail",
+      "envoyez-moi (un )?mail"
+    ],
+    "say": "Avec plaisir. Pour vous envoyer la bonne chose : qu'est-ce qui compte le plus pour vous, gagner du temps à l'atelier ou pouvoir prendre plus de véhicules ?",
+    "why": "Transformer l'esquive en question, puis envoyer quelque chose de court et précis."
+  }
+}

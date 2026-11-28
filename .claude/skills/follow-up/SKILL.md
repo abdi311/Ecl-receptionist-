@@ -13,6 +13,11 @@ argument-hint: "[due | draft <contact> | reply <contact>]"
 
 # follow-up
 
+> **ECL:** prima di usare questa skill leggi `${CLAUDE_SKILL_DIR}/../pipeline/ECL.md` (officine in Vallese e Vaud,
+> messaggi in francese o tedesco, regole svizzere). Claude non invia mai nulla: prepara solo bozze dopo il
+> "sì" dell'utente per quel messaggio, e l'utente preme Invia. Questa regola prevale su ogni passo qui sotto
+> che parla di invio tramite il connettore Gmail.
+
 Most deals are lost to silence, not to "no". This skill makes sure nobody is forgotten and nobody
 is pestered. It drafts; it never sends by itself.
 

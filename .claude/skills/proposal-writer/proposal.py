@@ -118,7 +118,7 @@ def record(data, deal_id, approval, when):
         text = fh.read()
     if "[Claude:" in text:
         return False, "Not recorded: the proposal still has a [Claude: ...] placeholder in it."
-    amounts = [l for l in text.splitlines() if l.startswith("| ") and "$" in l]
+    amounts = [l for l in text.splitlines() if l.startswith("| ") and ("$" in l or P.CURRENCY in l)]
     P.add_activity(data, date=when, contact_id=c["id"], deal_id=deal_id, channel="email", type="proposal",
                    direction="out", subject="Proposal for %s" % c.get("company"), approval=approval,
                    text="Proposal sent: " + " / ".join(l.split("|")[2].strip() for l in amounts), attachment=path)

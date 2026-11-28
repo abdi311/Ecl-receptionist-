@@ -53,6 +53,32 @@ TIME_RE = re.compile(r"\b(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.
 NOON_RE = re.compile(r"\b(noon|midday)\b", re.I)
 DAY_RE = re.compile(r"\b(next\s+)?(mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?\b", re.I)
 DATE_RE = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b", re.I)
+# ECL: French / German / Italian. "jeudi à 14h", "Donnerstag um 14 Uhr", "giovedì alle 14:30", "le 3 décembre".
+LOCAL_DAYS = {"lundi": 0, "mardi": 1, "mercredi": 2, "jeudi": 3, "vendredi": 4, "samedi": 5, "dimanche": 6,
+              "montag": 0, "dienstag": 1, "mittwoch": 2, "donnerstag": 3, "freitag": 4, "samstag": 5, "sonntag": 6,
+              "luned": 0, "marted": 1, "mercoled": 2, "gioved": 3, "venerd": 4, "sabato": 5, "domenica": 6}
+LOCAL_DAY_RE = re.compile(r"\b(%s)\w*" % "|".join(LOCAL_DAYS), re.I)
+LOCAL_MONTHS = {"janv": 1, "januar": 1, "genn": 1, "f\u00e9vr": 2, "fevr": 2, "februar": 2, "febbr": 2, "mars": 3,
+                "m\u00e4rz": 3, "marz": 3, "marzo": 3, "avril": 4, "april": 4, "aprile": 4, "mai": 5, "maggio": 5,
+                "juin": 6, "juni": 6, "giugno": 6, "juil": 7, "juli": 7, "luglio": 7, "ao\u00fbt": 8, "aout": 8,
+                "august": 8, "agosto": 8, "sept": 9, "settembre": 9, "oct": 10, "okt": 10, "ottobre": 10, "nov": 11,
+                "d\u00e9c": 12, "dec": 12, "dez": 12, "dicembre": 12}
+LOCAL_DATE_RE = re.compile(r"\b(\d{1,2})(?:er)?\.?\s+(%s)\w*" % "|".join(sorted(LOCAL_MONTHS, key=len, reverse=True)), re.I)
+H24_RE = re.compile(r"\b([01]?\d|2[0-3])\s*(?:h|uhr)\s*([0-5]\d)?\b|\b([01]?\d|2[0-3])[:.]([0-5]\d)\s*(?:uhr)?(?!\s*(am|pm))", re.I)
+TOMORROW_RE = re.compile(r"\b(tomorrow|demain|morgen|domani)\b", re.I)
+TODAY_RE = re.compile(r"\b(today|this afternoon|this morning|aujourd'hui|cet apr[eè]s-midi|ce matin|heute|oggi)\b", re.I)
+
+
+def parse_local_time(t):
+    """A 24-hour time as people write it in Switzerland: 14h, 14h30, 14 Uhr, 14:30. None if there is none."""
+    m = H24_RE.search(t)
+    if not m:
+        return None
+    if m.group(1) is not None:  # 14h, 14h30, 9 Uhr
+        return int(m.group(1)), int(m.group(2) or 0)
+    hour, minute = int(m.group(3)), int(m.group(4))
+    # "2:30" stays with the English rules (am/pm guess); only 13:00 to 23:59 is unambiguous
+    return (hour, minute) if hour >= 13 else None
 
 
 def parse_when(text, today):
@@ -66,10 +92,21 @@ def parse_when(text, today):
         year = today.year if (month, int(m.group(2))) >= (today.month, today.day) else today.year + 1
         day = datetime.date(year, month, int(m.group(2)))
         t = t[:m.start()] + " " + t[m.end():]
-    elif re.search(r"\btomorrow\b", t):
+    elif LOCAL_DATE_RE.search(t):
+        m = LOCAL_DATE_RE.search(t)
+        month = LOCAL_MONTHS[next(k for k in LOCAL_MONTHS if m.group(2).lower() == k)]
+        year = today.year if (month, int(m.group(1))) >= (today.month, today.day) else today.year + 1
+        day = datetime.date(year, month, int(m.group(1)))
+        t = t[:m.start()] + " " + t[m.end():]
+    elif TOMORROW_RE.search(re.sub(r"\b(am|guten|jeden|diesen|heute)\s+morgen\b", " ", t)):
         day = today + datetime.timedelta(days=1)
-    elif re.search(r"\btoday\b|\bthis afternoon\b|\bthis morning\b", t):
+    elif TODAY_RE.search(t):
         day = today
+    elif LOCAL_DAY_RE.search(t):
+        m = LOCAL_DAY_RE.search(t)
+        want = LOCAL_DAYS[m.group(1).lower()]
+        ahead = (want - today.weekday()) % 7 or 7
+        day = today + datetime.timedelta(days=ahead)
     else:
         m = DAY_RE.search(t)
         if m:
@@ -79,8 +116,11 @@ def parse_when(text, today):
             day = today + datetime.timedelta(days=ahead)
     if day is None:
         return None
-    if NOON_RE.search(t):
+    if NOON_RE.search(t) or re.search(r"\b(midi|mittag|mezzogiorno)\b", t):
         return DT(day.year, day.month, day.day, 12, 0)
+    local = parse_local_time(t)
+    if local:
+        return DT(day.year, day.month, day.day, local[0], local[1])
     for m in TIME_RE.finditer(t):
         hour, minute, ampm = int(m.group(1)), int(m.group(2) or 0), (m.group(3) or "").replace(".", "")
         if hour > 12 or minute > 59 or (not ampm and not m.group(0).strip().startswith("at") and not m.group(2)):
