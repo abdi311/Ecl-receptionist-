@@ -51,7 +51,17 @@ l'utente.
 
 Il receptionist multilingue (`PROJECTS/ecl-receptionist/`) è ancora un prototipo: non proporlo.
 
-Ancora da chiedere all'utente: prezzi in CHF, `plan_b`, `value_line` e un caso reale per `proof`
+## Prezzi (decisione dell'utente, 2026-11-29)
+
+- **Nessun prezzo nei messaggi.** Il costo dipende dal lavoro: una ricerca guasti può durare 1, 2 o 3
+  ore; una clonazione dipende dalla centralina. Nei messaggi si dice solo che i prezzi sono competitivi
+  e dipendono dal lavoro (frase già nei modelli FR/DE del primo contatto).
+- Se un'officina chiede un prezzo: Claude non ne inventa; prepara una risposta che chiede i dettagli del
+  veicolo e del guasto, e l'importo lo decide l'utente caso per caso.
+- In `pipeline` il campo `price` è "sur devis" e il valore delle trattative resta 0 finché l'utente non
+  dà una stima; per questo `forecaster` e `proposal-writer` non servono finché non ci sono importi.
+
+Ancora da chiedere all'utente: `plan_b`, `value_line` e un caso reale per `proof`
 (vuoto finché non c'è: il coach non inventa referenze). Il segnale `no-diag` del prospector segnala i
 siti che non parlano di diagnosi, elettronica, cambi o chiavi.
 
@@ -62,7 +72,7 @@ Chiedere all'utente ogni valore tra `[...]`; non indovinare. Poi:
 ```bash
 python3 .claude/skills/pipeline/deals.py init --name "[nome e cognome]" --company "[ragione sociale ECL]" \
     --email "[email da cui vende]" --address "[indirizzo postale completo]" --timezone Europe/Zurich \
-    --currency CHF --lang fr --offer "[offerta in francese]" --price "[prezzo in CHF]" \
+    --currency CHF --lang fr --offer "[offerta in francese]" --price "sur devis" \
     --plan_b "[opzione più piccola, in francese]" --value_line "[una frase vera su cosa rende]"
 ```
 

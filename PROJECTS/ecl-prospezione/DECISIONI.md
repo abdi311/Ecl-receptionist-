@@ -2,6 +2,11 @@
 
 Più recenti in cima. Modello in `.claude/memory/README.md`.
 
+### 2026-11-29 – Nessun prezzo nei messaggi
+- **Decisione:** nelle email solo "prezzi competitivi, dipendono dal lavoro"; importi decisi dall'utente caso per caso.
+- **Motivo:** la durata di una ricerca guasti o di una clonazione cambia molto da un'auto all'altra.
+- **Stato:** attiva.
+
 ### 2026-11-29 – Servizi da proporre alle officine
 - **Decisione:** diagnosi avanzata, programmazione con aumento di potenza, riparazione FRM, batterie 12 V
   al litio (Porsche/Audi/Mercedes), diagnosi e revisione cambi automatici, chiavi. Codifiche online J2534

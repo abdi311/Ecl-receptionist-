@@ -2,7 +2,7 @@
 
 ## Da fare
 - [ ] Collegare la casella email di ECL (oggi Claude vede solo la mail personale dell'utente).
-- [ ] Prezzi in CHF, `plan_b`, `value_line`, caso reale per `proof`; poi `deals.py init` (comando in `ECL.md`).
+- [ ] `plan_b`, `value_line`, caso reale per `proof`; poi `deals.py init` (comando in `ECL.md`).
 - [ ] Verificare il nome delle batterie al litio ("0F") e come presentare l'aumento di potenza (collaudo).
 - [ ] Aggiungere le codifiche online J2534 quando l'interfaccia è operativa.
 - [ ] Decidere dove conservare `closer/` (contatti): solo sul computer dell'utente, Google Drive, o un
