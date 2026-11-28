@@ -1,0 +1,22 @@
+{
+  "no-diag": {
+    "subject": "Diagnose und Fahrzeugelektronik: eine Idee für {company}",
+    "body": "Guten Tag\n\nAuf der Website von {company} habe ich keinen Hinweis auf elektronische Diagnose oder Steuergeräte-Programmierung gefunden. Vielleicht täusche ich mich.\n\nWir bieten Garagen im Wallis und in der Waadt {offer} an. Unsere Preise sind konkurrenzfähig und hängen von der Arbeit ab (Dauer der Fehlersuche, Art des Steuergeräts). Wäre ein Gespräch von 15 Minuten sinnvoll, um zu sehen, ob eine Zusammenarbeit für Sie interessant ist?\n\nFreundliche Grüsse\n{me}"
+  },
+  "no-booking": {
+    "subject": "Online-Termine: eine Idee für {company}",
+    "body": "Guten Tag\n\nEs scheint, dass man auf der Website von {company} noch keinen Termin online buchen kann. Was passiert, wenn ein Kunde am Abend buchen möchte, wenn die Werkstatt geschlossen ist?\n\nWir bieten Garagen in der Region {offer} an. Wäre ein Gespräch von 15 Minuten sinnvoll?\n\nFreundliche Grüsse\n{me}"
+  },
+  "not-mobile": {
+    "subject": "Eine Idee für {company}",
+    "body": "Guten Tag\n\nIch habe die Website von {company} auf dem Handy geöffnet, und dort ist sie schwer zu bedienen. Die meisten Kunden suchen eine Garage mit dem Handy.\n\nWir bieten Garagen in der Region {offer} an. Wäre ein Gespräch von 15 Minuten sinnvoll?\n\nFreundliche Grüsse\n{me}"
+  },
+  "no-site": {
+    "subject": "Eine Idee für {company}",
+    "body": "Guten Tag\n\nIch habe die Website von {company} gesucht und konnte sie nicht öffnen. Kunden, die Sie suchen, landen vielleicht im Leeren.\n\nWir bieten Garagen in der Region {offer} an. Wäre ein Gespräch von 15 Minuten sinnvoll?\n\nFreundliche Grüsse\n{me}"
+  },
+  "generic": {
+    "subject": "Zusammenarbeit mit {company}",
+    "body": "Guten Tag\n\nWir bieten Garagen im Wallis und in der Waadt {offer} an und möchten gern wissen, ob eine Zusammenarbeit mit {company} für Sie interessant wäre.\n\nUnsere Preise sind konkurrenzfähig und hängen von der Arbeit ab (Dauer der Fehlersuche, Art des Steuergeräts). Wäre ein Gespräch von 15 Minuten sinnvoll?\n\nFreundliche Grüsse\n{me}"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "price": {
+    "label": "Einwand: Preis",
+    "hear": [
+      "zu teuer",
+      "ziemlich teuer",
+      "kein budget",
+      "(über|ausserhalb) (unserem|dem) budget",
+      "günstiger",
+      "rabatt",
+      "preisnachlass",
+      "kostet (zu )?viel",
+      "können wir uns nicht leisten"
+    ],
+    "say": "Verstehe ich. {value_line} Wollen wir mit {plan_b} starten?",
+    "why": "Zuerst zustimmen, dann den Preis neben den Nutzen stellen, dann einen kleineren ersten Schritt anbieten. Nie den Preis senken, ohne die Leistung zu ändern."
+  },
+  "timing": {
+    "label": "Einwand: Zeitpunkt",
+    "hear": [
+      "nicht (der )?richtige zeitpunkt",
+      "nicht jetzt",
+      "zu viel (zu tun|arbeit)",
+      "hochsaison",
+      "nächstes jahr",
+      "später",
+      "noch nicht",
+      "melden sie sich (später|in)"
+    ],
+    "say": "Verstehe. Was müsste sich ändern, damit es passt? Wenn Sie möchten, legen wir ein Datum fest und ich melde mich dann wieder.",
+    "why": "Prüfen, ob der Zeitpunkt der echte Grund ist. Wenn ja, ein Datum vereinbaren und /win-back dann zurückkommen lassen."
+  },
+  "think": {
+    "label": "Einwand: muss überlegen",
+    "hear": [
+      "(muss|will) (es mir |das )?(noch )?überlegen",
+      "darüber nachdenken",
+      "ich melde mich",
+      "lassen sie mich nachdenken"
+    ],
+    "say": "Natürlich. Damit ich helfen kann: Geht es eher um den Preis, den Zeitpunkt oder ob es für Ihre Werkstatt funktioniert?",
+    "why": "Hinter «ich überlege es mir» steckt meist eine echte Frage. Einmal freundlich danach fragen."
+  },
+  "authority": {
+    "label": "Einwand: jemand anderes entscheidet",
+    "hear": [
+      "(muss|werde) (das )?mit (meinem|meiner|dem|der) (chef|chefin|partner|partnerin|geschäftsleitung) (besprechen|reden)",
+      "entscheide (ich )?nicht (allein)?",
+      "der chef",
+      "die geschäftsleitung"
+    ],
+    "say": "Macht Sinn. Was wird er oder sie wissen wollen? Ich kann eine Zusammenfassung auf einer Seite schicken, oder wir nehmen uns diese Woche 15 Minuten zusammen.",
+    "why": "Der Person helfen, intern zu verkaufen, oder die entscheidende Person treffen."
+  },
+  "incumbent": {
+    "label": "Einwand: hat schon jemanden",
+    "hear": [
+      "haben (schon|bereits) (jemanden|einen partner|einen lieferanten)",
+      "arbeiten (schon|bereits) mit",
+      "machen (wir )?(das )?(selber|selbst|intern)",
+      "haben (unser|unsere) eigene"
+    ],
+    "say": "Gut, dann ist Ihnen das Thema wichtig. Was könnte besser laufen, oder bei welchen Fahrzeugen kommen Sie heute nicht weiter?",
+    "why": "Den jetzigen Partner nicht schlechtreden. Den Fall suchen, den niemand abdeckt."
+  },
+  "proof": {
+    "label": "Einwand: funktioniert das?",
+    "hear": [
+      "funktioniert das",
+      "haben sie referenzen",
+      "beispiele",
+      "nicht sicher, ob das (funktioniert|klappt)"
+    ],
+    "say": "Gute Frage. Hier ein konkreter Fall: {proof}. Soll ich Ihnen das schicken?",
+    "why": "Eine wahre, überprüfbare Tatsache zählt mehr als ein Versprechen. Ist {proof} leer, nichts erfinden."
+  },
+  "send_info": {
+    "label": "Ausweichen: schicken Sie Unterlagen",
+    "hear": [
+      "schicken sie (mir )?(unterlagen|infos?|informationen|eine broschüre)",
+      "per (e-?mail|mail)"
+    ],
+    "say": "Gern. Damit ich das Richtige schicke: Was ist Ihnen wichtiger, Zeit in der Werkstatt sparen oder mehr Fahrzeuge annehmen können?",
+    "why": "Aus dem Ausweichen eine Frage machen, dann etwas Kurzes und Genaues schicken."
+  }
+}

@@ -12,6 +12,7 @@ Aggiorna questa tabella ogni volta che una skill viene aggiunta o rimossa.
 |---|---|---|---|
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) (`skills/find-skills`) | 2026-11-15 | Cerca skill su skills.sh. Da Cloud skills.sh è bloccato: vedi `.claude/memory/conoscenze.md`. |
 | `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) v4.0.0, MIT | 2026-11-15 | Rende naturali i testi scritti da AI. Copiati solo `SKILL.md` e `LICENSE`. Duplica `anthropic-skills:humanizer`. |
+| `pipeline`, `prospector`, `researcher`, `follow-up`, `scheduler`, `sales-coach`, `record-keeper`, `proposal-writer`, `contract-writer`, `win-back`, `forecaster` | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) commit `0b01076`, MIT | 2026-11-28 | Pacchetto "Closer" (CRM e vendita), installato a mano e configurato per ECL: officine in Vallese e Vaud. Profilo e regole in `pipeline/ECL.md`; vanno tenute insieme (condividono `pipeline/deals.py`). Dettagli in [PROJECTS/ecl-prospezione/](../../PROJECTS/ecl-prospezione/STATO.md). |
 
 Per reinstallarle a livello utente:
 

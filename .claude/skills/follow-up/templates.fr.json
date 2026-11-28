@@ -1,0 +1,22 @@
+{
+  "followup-1": {
+    "use": "2 jours après le premier message : une simple relance",
+    "subject": "Re: collaboration avec {company}",
+    "body": "Bonjour, je me permets de remonter mon message, au cas où il serait passé inaperçu.\n\n{me}"
+  },
+  "followup-2": {
+    "use": "2 jours après la relance 1 : apporter quelque chose de concret et vrai",
+    "subject": "Re: collaboration avec {company}",
+    "body": "Bonjour, {hook}\n\n{me}"
+  },
+  "followup-3": {
+    "use": "4 jours après la relance 2 : la dernière, et elle le dit",
+    "subject": "Re: collaboration avec {company}",
+    "body": "Bonjour, dois-je clore le sujet, ou {hook} vous conviendrait pour un court appel ? Les deux réponses me vont, et c'est mon dernier message.\n\n{me}"
+  },
+  "confirm-time": {
+    "use": "ils ont proposé un horaire : confirmer et annoncer l'invitation",
+    "subject": "Re: collaboration avec {company}",
+    "body": "{hook}, c'est noté. Je vous envoie l'invitation. À bientôt !\n\n{me}"
+  }
+}
