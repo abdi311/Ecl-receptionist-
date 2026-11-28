@@ -65,12 +65,19 @@ Ancora da chiedere all'utente: `plan_b`, `value_line` e un caso reale per `proof
 (vuoto finché non c'è: il coach non inventa referenze). Il segnale `no-diag` del prospector segnala i
 siti che non parlano di diagnosi, elettronica, cambi o chiavi.
 
+## Mittente (2026-11-29)
+
+ECL non ha ancora una ragione sociale registrata. Nel piè di pagina di ogni email ci vanno comunque il
+nome vero della persona che scrive, il nome commerciale e un indirizzo postale reale (LCD art. 3 cpv. 1
+lett. o: mittente indicato correttamente). Formato: "Nome Cognome, ECL" + indirizzo. Non scrivere mai
+"SA", "Sàrl" o simili finché non esistono davvero. Quando la ditta sarà iscritta, aggiornare `me.company`.
+
 ## Prima configurazione
 
 Chiedere all'utente ogni valore tra `[...]`; non indovinare. Poi:
 
 ```bash
-python3 .claude/skills/pipeline/deals.py init --name "[nome e cognome]" --company "[ragione sociale ECL]" \
+python3 .claude/skills/pipeline/deals.py init --name "[nome e cognome]" --company "ECL" \
     --email "[email da cui vende]" --address "[indirizzo postale completo]" --timezone Europe/Zurich \
     --currency CHF --lang fr --offer "[offerta in francese]" --price "sur devis" \
     --plan_b "[opzione più piccola, in francese]" --value_line "[una frase vera su cosa rende]"

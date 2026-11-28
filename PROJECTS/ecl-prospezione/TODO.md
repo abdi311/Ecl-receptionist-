@@ -12,6 +12,8 @@
 - [ ] Tradurre e far rivedere a un legale i modelli di `contract-writer` e `proposal-writer` (FR/DE, diritto svizzero).
 - [ ] Prima lista di prova: 10 officine di una sola zona (es. Sion), da approvare una per una.
 
+- [ ] Quando ECL avrà una forma giuridica (ditta individuale, Sàrl...), aggiornare `me.company`.
+
 ## In corso
 - (niente)
 
