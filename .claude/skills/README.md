@@ -12,12 +12,14 @@ Aggiorna questa tabella ogni volta che una skill viene aggiunta o rimossa.
 |---|---|---|---|
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) (`skills/find-skills`) | 2026-11-15 | Cerca skill su skills.sh. Da Cloud skills.sh è bloccato: vedi `.claude/memory/conoscenze.md`. |
 | `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) v4.0.0, MIT | 2026-11-15 | Rende naturali i testi scritti da AI. Copiati solo `SKILL.md` e `LICENSE`. Duplica `anthropic-skills:humanizer`. |
+| `free-llm-apis` | [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) (commit `5397ee5`) | 2026-12-09 | Guida per scegliere e configurare API LLM gratuite (Gemini, Groq, OpenRouter, NVIDIA NIM…). Solo testo, nessuno script. Versione registrata in `skills-lock.json`. |
 
 Per reinstallarle a livello utente:
 
 ```bash
 npx skills add vercel-labs/skills --skill find-skills -g -a claude-code
 npx skills add blader/humanizer -g -a claude-code
+npx skills add mnfst/awesome-free-llm-apis --skill free-llm-apis -a claude-code
 ```
 
 ## In attesa (altri branch)
