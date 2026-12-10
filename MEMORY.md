@@ -1,15 +1,15 @@
 # MEMORY – indice centrale
 
 Punto di partenza per ogni sessione. Qui ci sono solo riassunti e collegamenti: i dettagli stanno nei
-file indicati. Aggiornato: 2026-11-15.
+file indicati. Aggiornato: 2026-12-10.
 
 ## Ultima sessione
 
-- **Data:** 2026-11-15 · **Branch:** `claude/vercel-labs-skills-setup-4v2ify`
-- **Fatto:** installate le skill `find-skills` e `humanizer`; creato il flusso "prima le skill";
-  ricerca di skill per diagnosi auto, ECU, reverse engineering ed elettronica; creato questo sistema di memoria
-  e unito a `main` (PR #2).
-- **Da continuare:** vedi [PROJECTS/ambiente-claude/TODO.md](PROJECTS/ambiente-claude/TODO.md).
+- **Data:** 2026-12-10 · **Branch:** `ccr-38798d2b-f2h45q`
+- **Fatto:** diagnosi Audi S3 8P per miscela magra (causa: perdita sul collettore d'aspirazione); nuova regola
+  "archivio diagnosi per numero di telaio", vedi [decisioni](.claude/memory/decisioni.md).
+- **Da continuare:** copiare nell'archivio sul PC i file della telemetria del 2026-12-09;
+  [PROJECTS/ambiente-claude/TODO.md](PROJECTS/ambiente-claude/TODO.md).
 
 ## Progetti
 

@@ -2,6 +2,12 @@
 
 Errori risolti, correzioni dell'utente e soluzioni riutilizzabili. Più recenti in cima.
 
+### 2026-12-04 – Audi S3 8P: sonda a monte a λ 1,6–2,0 non era guasta
+- **Problema:** al minimo, a freddo e in OBD generico, la sonda a banda larga leggeva λ 1,6–2,0; sembrava guasta.
+- **Causa:** perdita d'aria sul collettore d'aspirazione (test di tenuta). Dopo la riparazione la sonda leggeva λ 1,00.
+- **Lezione:** prima di cambiare la sonda, confrontala con la sonda a valle e fai il test di tenuta; leggi i valori
+  a motore caldo e in diagnosi specifica della marca. Verifica sullo schermo i valori dettati a voce (0,8 V era 0,3 V).
+
 ### 2026-11-15 – App GitHub mobile: "Unable to merge – Cannot merge at this time"
 - **Problema:** l'app GitHub su Android non permetteva di unire la PR #2.
 - **Causa:** limite dell'app; per l'API la PR era "clean" (nessun conflitto, nessuna regola, nessun controllo).
