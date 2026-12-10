@@ -3,6 +3,18 @@
 Decisioni che valgono per tutto il lavoro. Più recenti in cima.
 Le decisioni di un solo progetto stanno in `PROJECTS/<progetto>/DECISIONI.md`.
 
+### 2026-12-10 – Archivio diagnosi per numero di telaio
+- **Decisione:** ogni diagnosi auto si archivia sul PC dell'utente in
+  `Documenti\Archivio Diagnosi\<VIN>_<Marca>_<Modello>\<AAAA-MM-GG>_<codici o sintomo>\`, con sottocartelle
+  `codici`, `telemetria`, `script`, `documenti`, il rapporto PDF e, nella cartella del VIN, `storico.md`
+  (una riga per intervento). Il VIN si legge dal libretto che l'utente manda sempre.
+- **Inizio diagnosi:** se arriva un libretto, controllare se esiste già la cartella di quel VIN e leggere `storico.md`.
+- **Se il PC non è collegato** (sessione Cloud): preparare la stessa struttura in `archivio-diagnosi/` nella cartella
+  di lavoro (esclusa da Git con `.git/info/exclude`), mandarla all'utente come zip e indicare cosa copiare dal PC.
+- **Mai** caricare l'archivio su GitHub: il repository è pubblico e l'archivio contiene telaio e targa.
+- **Motivo:** se il problema si ripresenta, si hanno i dati vecchi per confrontare.
+- **Stato:** attiva (decisa dall'utente il 2026-12-10, salvata anche nella memoria locale del PC).
+
 ### 2026-11-15 – Aggiornamenti della memoria tramite PR a fine sessione
 - **Decisione:** a fine sessione gli aggiornamenti della memoria vanno su `main` con una Pull Request.
 - **Motivo:** scelta dell'utente; più sicuro che caricare direttamente su `main`.
