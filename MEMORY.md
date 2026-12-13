@@ -1,15 +1,14 @@
 # MEMORY – indice centrale
 
 Punto di partenza per ogni sessione. Qui ci sono solo riassunti e collegamenti: i dettagli stanno nei
-file indicati. Aggiornato: 2026-11-15.
+file indicati. Aggiornato: 2026-12-13.
 
 ## Ultima sessione
 
-- **Data:** 2026-11-15 · **Branch:** `claude/vercel-labs-skills-setup-4v2ify`
-- **Fatto:** installate le skill `find-skills` e `humanizer`; creato il flusso "prima le skill";
-  ricerca di skill per diagnosi auto, ECU, reverse engineering ed elettronica; creato questo sistema di memoria
-  e unito a `main` (PR #2).
-- **Da continuare:** vedi [PROJECTS/ambiente-claude/TODO.md](PROJECTS/ambiente-claude/TODO.md).
+- **Data:** 2026-12-13 · **Branch:** `claude/epic-volta-rzqh5k`
+- **Fatto:** verificata e installata la skill `watch` (analisi video); creata la skill
+  `studio-video-ecl` per studiare video tecnici; provate su file locale e URL diretto.
+- **Da continuare:** test su YouTube, vedi [PROJECTS/studio-video-ecl/TODO.md](PROJECTS/studio-video-ecl/TODO.md).
 
 ## Progetti
 
@@ -17,6 +16,7 @@ file indicati. Aggiornato: 2026-11-15.
 |---|---|---|
 | ECL Receptionist (prototipo receptionist multilingue) | Prototipo funzionante, non ancora unito a `main` | [PROJECTS/ecl-receptionist/](PROJECTS/ecl-receptionist/STATO.md) |
 | Ambiente Claude (skill, memoria, regole) | In corso | [PROJECTS/ambiente-claude/](PROJECTS/ambiente-claude/STATO.md) |
+| Studio video ECL (skill `watch` + `studio-video-ecl`) | Funzionante su file locali; YouTube da provare | [PROJECTS/studio-video-ecl/](PROJECTS/studio-video-ecl/STATO.md) |
 
 ## Branch e Pull Request aperte
 
@@ -25,6 +25,7 @@ file indicati. Aggiornato: 2026-11-15.
 | `main` | `README.md` + regole, memoria, skill `find-skills` e `humanizer` (PR #2 unita il 2026-11-15) | — |
 | `claude/ecl-receptionist-prototype-xb9bmu` | Prototipo receptionist | Nessuna PR |
 | `claude/founder-skill-installation-80u0uy` | 11 skill Founder in `.claude/skills/` | PR #1 aperta |
+| `claude/epic-volta-rzqh5k` | Skill `watch` e `studio-video-ecl`, progetto Studio video ECL | Nessuna PR |
 | `claude/vercel-labs-skills-setup-4v2ify` | Branch di lavoro per gli aggiornamenti della memoria | PR #2 unita; ripartito da `main` |
 
 La memoria è su `main`. Gli aggiornamenti successivi passano dal branch di lavoro: se una sessione
