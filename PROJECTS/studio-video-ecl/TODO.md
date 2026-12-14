@@ -1,6 +1,9 @@
 # Studio video ECL – Da fare
 
 ## Da fare
+- [ ] Guardare i video sulle mappe ECU dell'elenco in
+  [appunti/2026-12-14-video-mappe-da-studiare.md](appunti/2026-12-14-video-mappe-da-studiare.md)
+  (richiesta dell'utente del 2026-12-14, bloccata finché YouTube non è raggiungibile).
 - [ ] Provare un video YouTube vero. Due strade, entrambe gratuite:
   chiave Gemini gratuita (aistudio.google.com/apikey) salvata come segreto di rete dell'ambiente Cloud
   per `generativelanguage.googleapis.com`, intestazione `x-goog-api-key`; oppure usare la skill sul
